@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Data and training artifacts (not part of the repository)
+train_test_data
+outputs/
+*.pth
+*.npz
+numba_cache/
+tf-logs*/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

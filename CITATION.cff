@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "HRCL: Head-Routed Complementary Learning"
+type: software
+authors:
+  - family-names: Fan
+    given-names: Kenan
+  - family-names: Wang
+    given-names: Jiale
+  - family-names: Xian
+    given-names: Manbin
+  - family-names: Luo
+    given-names: Wenbo
+  - family-names: Ruan
+    given-names: Jingyi
+  - family-names: Zhu
+    given-names: Xiaolin
+license: MIT
+preferred-citation:
+  type: article
+  title: "Improving Multimodal Learning via Head-Routed Complementary Learning"
+  authors:
+    - family-names: Fan
+      given-names: Kenan
+    - family-names: Wang
+      given-names: Jiale
+    - family-names: Xian
+      given-names: Manbin
+    - family-names: Luo
+      given-names: Wenbo
+    - family-names: Ruan
+      given-names: Jingyi
+    - family-names: Zhu
+      given-names: Xiaolin
+  year: 2026
+  note: "Manuscript under review"
