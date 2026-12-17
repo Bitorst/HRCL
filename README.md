@@ -78,12 +78,37 @@ bash scripts/cremad_hrcl.sh
 bash scripts/ks_hrcl.sh
 bash scripts/ave_hrcl.sh
 
-# Ablation lanes (Table II)
-bash scripts/cremad_ur.sh        # UR only
-bash scripts/cremad_ur_ccs.sh    # UR + CCS
-bash scripts/cremad_full_sr.sh   # UR + CCS + Full-SR (hinge on the full network)
-# ... analogous scripts for KS and AVE
+# Ablation lanes (Table II) — one script per dataset and setting
+bash scripts/cremad_concat.sh   # Concatenation baseline (gamma=1, no CED)
+bash scripts/cremad_ur.sh       # UR only
+bash scripts/cremad_ur_ccs.sh   # UR + CCS
+bash scripts/cremad_full_sr.sh  # UR + CCS + Full-SR (hinge on the full network)
+bash scripts/cremad_hrcl.sh     # UR + CCS + HRSR (full HRCL)
+
+# Kinetics-Sounds (Full-SR is not reported in Table II, marked "—")
+bash scripts/ks_concat.sh
+bash scripts/ks_ur.sh
+bash scripts/ks_ur_ccs.sh
+bash scripts/ks_hrcl.sh
+
+# AVE
+bash scripts/ave_concat.sh
+bash scripts/ave_ur.sh
+bash scripts/ave_ur_ccs.sh
+bash scripts/ave_full_sr.sh
+bash scripts/ave_hrcl.sh
 ```
+
+**Table II lane mapping.** `concat` uses `--gamma 1` with no `--ced` flag; `ur` uses `--gamma 4`;
+`ur_ccs` uses `--gamma 4 --ced --ced_start 5`; `full_sr` adds
+`--ced_ctx_wrong --ced_lsh 0.05` without `--ced_head_only`; `hrcl` adds
+`--ced_ctx_wrong --ced_lsh 0.05 --ced_head_only`. The Concatenation numbers in Table II are
+cited from ARL [5]; the `*_concat.sh` scripts are provided so the row can also be trained from
+scratch with this repository.
+
+Note on the UR+CCS row: the original runs logged for that row used `--ced --ced_start 5`
+(without `--ced_ctx_wrong`), while `--ced_ctx_wrong` is enabled in the `full_sr` and `hrcl`
+lanes. The scripts reproduce those original runs exactly.
 
 Equivalently, the full HRCL run on CREMA-D is:
 
